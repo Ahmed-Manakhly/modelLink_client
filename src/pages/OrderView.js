@@ -13,6 +13,7 @@ import { submitReviewReq } from '../lib/reviewRequests';
 import { Form } from 'react-bootstrap';
 import Modal from '../components/layout/Modal';
 import WarningModal from '../components/layout/WarningModal';
+import { SiteSEO } from '../lib/seo';
 import GlobalWrapper from '../components/layout/GlobalWrapper';
 import classes from './OrderView.module.scss';
 
@@ -306,6 +307,10 @@ function OrderView({ refresh }) {
 
     return (
         <GlobalWrapper className={`py-5 my-3 mb-5 ${classes.pageWrapper}`}>
+            <SiteSEO
+                title={order?.aiModel?.name ? `Order #${order.id} — ${order.aiModel.name}` : `Order #${id}`}
+                noIndex
+            />
             {warning.show && <WarningModal
                 warning={warning}
                 onAction={confirmWarningAction}
