@@ -173,8 +173,14 @@ const OrderBoxWidgets = ({
     const token = getAuthToken();
     if (!token || token === 'EXPIRED' || !asset.downloadUrl) return;
 
+    const downloadPath = asset.downloadUrl.replace(/^\/api\//, '');
+    if (asset.type === 'API_ENDPOINT' || asset.assetType === 'API_ENDPOINT') {
+      const baseUrl = (API.defaults.baseURL || '').replace(/\/+$/, '');
+      window.open(`${baseUrl}/${downloadPath}`, '_blank', 'noopener,noreferrer');
+      return;
+    }
+
     try {
-      const downloadPath = asset.downloadUrl.replace(/^\/api\//, '');
       const response = await API.get(downloadPath, {
         headers: { Authorization: `Bearer ${token}` },
         responseType: 'blob',
