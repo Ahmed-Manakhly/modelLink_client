@@ -2,6 +2,7 @@ import Auth from '../components/layout/auth/Auth' ;
 import {getAuthToken} from '../utility/tokenLoader'
 import {useEffect} from 'react' ;
 import {useNavigate } from 'react-router-dom';
+import { SiteSEO } from '../lib/seo';
 
 
 
@@ -17,6 +18,7 @@ function AuthPage() {
   //-------------------------------------
   return (
     <main style={{height:'100vh'}}>
+      <SiteSEO title="Sign In | ModelLink" noIndex />
       {!token &&<Auth/>}
     </main>
   )
