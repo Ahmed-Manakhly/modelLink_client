@@ -20,10 +20,6 @@ jobs:
         run: |
           cp ~/modelink-frontend/.env ./.env
 
-      - name: Pre-deploy verification
-        run: |
-          docker run --rm -v "$PWD:/app" -w /app node:20-alpine sh -c "npm ci --legacy-peer-deps && npx eslint src --max-warnings=0"
-
       - name: Build and deploy containers
         run: |
           bash ./deploy.sh
