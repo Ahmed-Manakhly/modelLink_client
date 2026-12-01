@@ -1,31 +1,13 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Row, Col, Spinner, Alert } from 'react-bootstrap';
-import { getPublicDevelopersReq } from '../lib/loaders';
+import { useTopDevelopers } from '../hooks/useTopDevelopers';
 import UserProfileStrip from '../components/UserProfileStrip';
 import cardClasses from '../components/Card.module.scss';
 import GlobalWrapper from '../components/layout/GlobalWrapper';
 import { SiteSEO } from '../lib/seo';
 
 const TopDevelopers = () => {
-    const [developers, setDevelopers] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
-
-    useEffect(() => {
-        const fetchDevelopers = async () => {
-            try {
-                // Fetch developers who are verified (assuming verified devs have higher priority or sorting can be added)
-                const res = await getPublicDevelopersReq('limit=50&sort=-createdAt');
-                setDevelopers(res.data?.data?.users || []);
-            } catch (err) {
-                setError(err.response?.data?.message || err.message || 'Failed to load developers.');
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchDevelopers();
-    }, []);
+    const { developers, loading, error } = useTopDevelopers('limit=50&sort=-createdAt');
 
     return (
         <GlobalWrapper className="global-section-spacing global-page-margin-top">

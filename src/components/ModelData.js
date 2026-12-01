@@ -130,7 +130,7 @@ const ModelData = ({ model = null, selectedVersionId }) => {
                         <Row className="mt-4">
                             <Col xs={12} className={`${classes["form-control"]} d-flex flex-column align-items-left`} style={{ background: '#1e1e1e', color: '#d4d4d4', borderRadius: '10px', padding: '20px' }}>
                                 <label style={{ color: '#fff', borderBottom: '1px solid #333', paddingBottom: '10px', marginBottom: '15px' }}>Integration Snippet</label>
-                                <p style={{ fontSize: '13px', color: '#888', marginBottom: '10px' }}>Use this mock cURL command to integrate the model after purchasing an API key.</p>
+                                <p style={{ fontSize: '13px', color: '#888', marginBottom: '10px' }}>Example API Request: use this cURL command to integrate the model after purchasing an API key.</p>
                                 <pre style={{ background: '#000', padding: '15px', borderRadius: '5px', overflowX: 'auto', fontSize: '13px' }}>
                                     <code>
 {`curl -X POST https://api.modellink.io/v1/inference \\
