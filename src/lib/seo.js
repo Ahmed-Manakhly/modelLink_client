@@ -119,6 +119,9 @@ export function SiteSEO({
             {process.env.REACT_APP_GOOGLE_SITE_VERIFICATION && (
                 <meta name="google-site-verification" content={process.env.REACT_APP_GOOGLE_SITE_VERIFICATION} />
             )}
+            {process.env.REACT_APP_BING_SITE_VERIFICATION && (
+                <meta name="msvalidate.01" content={process.env.REACT_APP_BING_SITE_VERIFICATION} />
+            )}
 
             {/* ── Open Graph ── */}
             <meta property="og:type" content={type} />
@@ -190,6 +193,9 @@ export function ModelsSEO() {
             <meta name="robots" content="index, follow" />
             {process.env.REACT_APP_GOOGLE_SITE_VERIFICATION && (
                 <meta name="google-site-verification" content={process.env.REACT_APP_GOOGLE_SITE_VERIFICATION} />
+            )}
+            {process.env.REACT_APP_BING_SITE_VERIFICATION && (
+                <meta name="msvalidate.01" content={process.env.REACT_APP_BING_SITE_VERIFICATION} />
             )}
 
             <meta property="og:type" content="website" />
@@ -300,6 +306,9 @@ export function ModelViewSEO({ model }) {
             <meta name="robots" content="index, follow" />
             {process.env.REACT_APP_GOOGLE_SITE_VERIFICATION && (
                 <meta name="google-site-verification" content={process.env.REACT_APP_GOOGLE_SITE_VERIFICATION} />
+            )}
+            {process.env.REACT_APP_BING_SITE_VERIFICATION && (
+                <meta name="msvalidate.01" content={process.env.REACT_APP_BING_SITE_VERIFICATION} />
             )}
 
             {/* ── Open Graph ── */}
