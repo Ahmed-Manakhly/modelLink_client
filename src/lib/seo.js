@@ -68,7 +68,7 @@ function truncate(str, maxLen = 160) {
 export function SiteSEO({
     title = 'AI Model Marketplace',
     description = 'ModelLink is the premier AI model marketplace. Discover, purchase, and deploy production-ready AI models built by expert developers.',
-    keywords = 'AI models, machine learning, AI marketplace, deep learning, model deployment, MLOps',
+    keywords = 'AI models, machine learning, AI marketplace, deep learning, model deployment, MLOps, buy AI models, sell AI models, clinical AI, medical imaging AI, computer vision, NLP, generative AI, REST API AI models, Docker AI models, FDA cleared AI, B2B AI platform, ModelLink',
     path = '/',
     ogImage = DEFAULT_OG,
     type = 'website',
@@ -159,7 +159,7 @@ export function SiteSEO({
 export function ModelsSEO() {
     const title = 'Browse AI Models';
     const description = 'Explore hundreds of production-ready AI models on ModelLink. Filter by category, modality, and use-case to find the perfect model for your project.';
-    const keywords = 'AI models, machine learning models, buy AI, computer vision, NLP, clinical AI, generative AI, model marketplace';
+    const keywords = 'AI models, machine learning models, buy AI, sell AI, computer vision, NLP, clinical AI, medical imaging AI, generative AI, model marketplace, MLOps, Docker AI models, API endpoints, FDA cleared AI, HuggingFace models';
     const canonicalUrl = `${PROD_URL}/models`;
 
     const breadcrumb = {
