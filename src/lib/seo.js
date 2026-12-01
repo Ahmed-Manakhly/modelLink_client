@@ -116,6 +116,9 @@ export function SiteSEO({
             <meta name="keywords" content={keywords} />
             <link rel="canonical" href={canonicalUrl} />
             <meta name="robots" content="index, follow" />
+            {process.env.REACT_APP_GOOGLE_SITE_VERIFICATION && (
+                <meta name="google-site-verification" content={process.env.REACT_APP_GOOGLE_SITE_VERIFICATION} />
+            )}
 
             {/* ── Open Graph ── */}
             <meta property="og:type" content={type} />
@@ -185,6 +188,9 @@ export function ModelsSEO() {
             <meta name="keywords" content={keywords} />
             <link rel="canonical" href={canonicalUrl} />
             <meta name="robots" content="index, follow" />
+            {process.env.REACT_APP_GOOGLE_SITE_VERIFICATION && (
+                <meta name="google-site-verification" content={process.env.REACT_APP_GOOGLE_SITE_VERIFICATION} />
+            )}
 
             <meta property="og:type" content="website" />
             <meta property="og:site_name" content={SITE_NAME} />
@@ -292,6 +298,9 @@ export function ModelViewSEO({ model }) {
             <meta name="keywords" content={keywords} />
             <link rel="canonical" href={canonicalUrl} />
             <meta name="robots" content="index, follow" />
+            {process.env.REACT_APP_GOOGLE_SITE_VERIFICATION && (
+                <meta name="google-site-verification" content={process.env.REACT_APP_GOOGLE_SITE_VERIFICATION} />
+            )}
 
             {/* ── Open Graph ── */}
             <meta property="og:type" content="product" />
