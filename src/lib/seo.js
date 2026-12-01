@@ -17,20 +17,16 @@ import { Helmet } from 'react-helmet-async';
 
 const isDev = process.env.NODE_ENV !== 'production' || process.env.REACT_APP_ENV !== 'production';
 
-const BASE_URL = isDev
-    ? (process.env.REACT_APP_CLIENT_URL_DEV || 'http://127.0.0.1:3000')
-    : (process.env.REACT_APP_CLIENT_URL_PROD || 'https://www.modellink.com');
-
 const FILES_BASE = isDev
     ? (process.env.REACT_APP_FILES_BASE_API_DEV || 'http://127.0.0.1:8000/public/')
     : (process.env.REACT_APP_FILES_BASE_API_PROD || 'https://api.modellink.com/public/');
 
 // Canonical / OG URLs always point to production so search engines index
 // the real domain, not localhost.  Override in dev only if you need local testing.
-const PROD_URL = process.env.REACT_APP_CLIENT_URL_PROD || 'https://www.modellink.com';
+const PROD_URL = process.env.REACT_APP_CLIENT_URL_PROD || 'https://www.modellink.manakhly.tech';
 
 const SITE_NAME = 'ModelLink';
-const DEFAULT_OG = `${BASE_URL}/og-image.jpg`;
+const DEFAULT_OG = `${PROD_URL}/og-image.jpg`;
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
@@ -231,7 +227,7 @@ export function ModelViewSEO({ model }) {
     ].filter(Boolean).join(', ');
 
     const firstImage = resolveFileUrl(model.galleryImages?.[0]);
-    const canonicalUrl = `${PROD_URL}/models/${model.id}`;
+    const canonicalUrl = `${PROD_URL}/models/view/${model.id}`;
     const developerName = model.developer
         ? `${model.developer.firstName || ''} ${model.developer.lastName || ''}`.trim() || model.developer.username
         : 'ModelLink Developer';

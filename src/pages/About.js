@@ -10,6 +10,7 @@ import img_7 from "../assets/team_placeholder.svg" ;
 import img_8 from "../assets/team_placeholder.svg" ;
 import {Link} from 'react-router-dom' ;
 import GlobalWrapper from '../components/layout/GlobalWrapper';
+import { SiteSEO } from '../lib/seo';
 import { FiTarget, FiLayers, FiGlobe } from 'react-icons/fi';
 import Header from '../components/layout/Header';
 import Val from '../components/Val';
@@ -20,6 +21,11 @@ import marketingJoinUsImg from '../assets/robot-mascot.png';
 function About() {
     return (
         <>
+            <SiteSEO
+                title="About ModelLink"
+                description="Learn about ModelLink's mission to connect AI developers and businesses through a production-ready AI model marketplace."
+                path="/about"
+            />
             <GlobalWrapper className="global-banner-spacing global-page-margin-top">
             <section className={classes["about__achievment"]}>
             <div className={classes["achievment__container"]}>

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import GlobalWrapper from '../components/layout/GlobalWrapper';
+import { SiteSEO } from '../lib/seo';
 import { FiFileText, FiShield, FiDollarSign, FiHelpCircle } from 'react-icons/fi';
 import classes from './PolicyPage.module.scss';
 
@@ -141,6 +142,11 @@ const PolicyPage = () => {
 
     return (
         <GlobalWrapper className="global-banner-spacing global-page-margin-top">
+            <SiteSEO
+                title="Policies & Terms"
+                description="Read ModelLink's Terms & Conditions, Privacy Policy, Refund Policy, and platform guidelines."
+                path="/policy"
+            />
             <div className={classes.policyPageContainer}>
                 <aside className={`${classes.sidebar} glass-container`} style={{ overflow: 'hidden' }}>
                     <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '100%', background: 'linear-gradient(135deg, rgba(34, 211, 238, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%)', zIndex: -1 }}></div>

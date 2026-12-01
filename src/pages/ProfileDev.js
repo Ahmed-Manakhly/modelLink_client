@@ -11,6 +11,7 @@ import PageTableSec from '../components/layout/PageTableSec'
 import { getOrderColumns } from '../utility/tableColumns';
 import ChatCard from '../components/ChatCard'
 import GlobalWrapper from '../components/layout/GlobalWrapper';
+import { SiteSEO } from '../lib/seo';
 
 
 
@@ -119,6 +120,11 @@ function ProfileDev({ onlineUsers }) {
     //----------------------------------------------------------
     return (
         <div style={{ paddingTop: '20px' }}>
+            <SiteSEO
+                title={user?.firstName ? `${user.firstName} ${user.lastName || ''}`.trim() : 'Developer Profile'}
+                description={user?.bio || 'Explore AI models and developer portfolio on ModelLink.'}
+                path={user?.id ? `/profile/${user.id}` : '/profile'}
+            />
             {!token && user?.role === 'DEVELOPER' && (
                 <GlobalWrapper>
                     <div className="glass-container p-3 mb-4 w-100" style={{ 

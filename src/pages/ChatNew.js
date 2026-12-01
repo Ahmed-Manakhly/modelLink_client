@@ -502,7 +502,7 @@ const ChatNew = ({ onlineUsers, onFeatchChats, notify, onFeatchNotifications }) 
             {(filteredChats?.length === 0) &&
               <span className={`${classes["chatbox-empty-message"]}`}>
                 <RiRobot2Line className={classes.aiFaceIcon} style={{ fontSize: '100px', color: 'var(--primary)', filter: 'drop-shadow(0 0 15px rgba(34, 211, 238, 0.4))', marginBottom: '20px' }} />
-                <h1 className={classes.gradientText}>No Chats available yet!</h1>
+                <h2 className={classes.gradientText}>No Chats available yet!</h2>
               </span>
             }
           </div>
@@ -580,7 +580,7 @@ const ChatNew = ({ onlineUsers, onFeatchChats, notify, onFeatchNotifications }) 
             {(filteredNo?.length === 0) &&
               <span className={`${classes["chatbox-empty-message"]}`}>
                 <RiRobot2Line className={classes.aiFaceIcon} style={{ fontSize: '100px', color: 'var(--primary)', filter: 'drop-shadow(0 0 15px rgba(34, 211, 238, 0.4))', marginBottom: '20px' }} />
-                <h1 className={classes.gradientText}>{showUnreadOnly ? 'No unread notifications' : 'No notifications available yet!'}</h1>
+                <h2 className={classes.gradientText}>{showUnreadOnly ? 'No unread notifications' : 'No notifications available yet!'}</h2>
               </span>
             }
           </div>

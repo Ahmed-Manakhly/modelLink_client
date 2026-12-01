@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import GlobalWrapper from '../components/layout/GlobalWrapper';
+import { SiteSEO } from '../lib/seo';
 import { FiMap, FiHome, FiInfo, FiHelpCircle, FiUser, FiGrid, FiUserPlus, FiShoppingCart, FiActivity, FiFileText, FiShield, FiDollarSign } from 'react-icons/fi';
 import { RiRobot2Line } from 'react-icons/ri';
 import classes from './SitemapPage.module.scss';
@@ -16,6 +17,11 @@ const sitemapUrl = `${siteDomain}/sitemap.xml`;
 const SitemapPage = () => {
     return (
         <GlobalWrapper className="global-banner-spacing global-page-margin-top">
+            <SiteSEO
+                title="Sitemap"
+                description="Navigate all pages, AI model categories, developer profiles, and resources on ModelLink."
+                path="/sitemap"
+            />
             <div className={`${classes.sitemapContainer} glass-container`} style={{ position: 'relative', overflow: 'hidden', padding: '40px' }}>
                 <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '100%', background: 'linear-gradient(135deg, rgba(34, 211, 238, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%)', zIndex: -1 }}></div>
                 <div style={{ textAlign: 'center', marginBottom: '50px' }}>

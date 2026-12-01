@@ -8,6 +8,7 @@ import { getAuthToken } from '../utility/tokenLoader';
 import { submitContactReq } from '../lib/supportRequests';
 import { uiActions } from '../store/UI-slice';
 import GlobalWrapper from '../components/layout/GlobalWrapper';
+import { SiteSEO } from '../lib/seo';
 
 function Contact() {
     const dispatch = useDispatch();
@@ -68,6 +69,11 @@ function Contact() {
 
     return (
         <>
+            <SiteSEO
+                title="Contact Us"
+                description="Get in touch with the ModelLink team for support, partnerships, or enterprise AI model inquiries."
+                path="/contact"
+            />
             <GlobalWrapper className="global-banner-spacing global-page-margin-top">
                 <div className={classes['contact__container']}>
                     <aside className={classes['contact__aside']}>

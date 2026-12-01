@@ -4,6 +4,7 @@ import { getPublicDevelopersReq } from '../lib/loaders';
 import UserProfileStrip from '../components/UserProfileStrip';
 import cardClasses from '../components/Card.module.scss';
 import GlobalWrapper from '../components/layout/GlobalWrapper';
+import { SiteSEO } from '../lib/seo';
 
 const TopDevelopers = () => {
     const [developers, setDevelopers] = useState([]);
@@ -28,11 +29,16 @@ const TopDevelopers = () => {
 
     return (
         <GlobalWrapper className="global-section-spacing global-page-margin-top">
+            <SiteSEO
+                title="Top AI Developers"
+                description="Discover and connect with verified, world-class AI and machine learning developers on ModelLink."
+                path="/top-developers"
+            />
             <div>
                 <div style={{ marginBottom: '40px' }}>
-                    <h2 className="page-main-title" style={{ textAlign: 'left', marginBottom: '1rem', marginTop: '0' }}>
+                    <h1 className="page-main-title" style={{ textAlign: 'left', marginBottom: '1rem', marginTop: '0' }}>
                         <span className="gradient-text" style={{ fontSize: '2.5rem' }}>Top AI Developers</span>
-                    </h2>
+                    </h1>
                     <p style={{
                         color: 'var(--on-surface-variant)',
                         fontSize: '1.1rem',
