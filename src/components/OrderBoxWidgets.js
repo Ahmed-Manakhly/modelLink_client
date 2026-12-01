@@ -171,10 +171,47 @@ const OrderBoxWidgets = ({
 
   const handleAssetDownload = async (asset) => {
     const token = getAuthToken();
-    if (!token || token === 'EXPIRED' || !asset.downloadUrl) return;
+    if (!token || token === 'EXPIRED') return;
 
+    if (asset.type === 'DOCKER_IMAGE' || asset.assetType === 'DOCKER_IMAGE') {
+      try {
+        let dockerValue = asset.value || '';
+        if (!dockerValue && asset.downloadUrl) {
+          const downloadPath = asset.downloadUrl.replace(/^\/api\//, '');
+          const res = await API.get(downloadPath, {
+            headers: { Authorization: `Bearer ${token}` },
+          });
+          dockerValue = res.data?.value || '';
+        }
+        if (!dockerValue) throw new Error('Docker image reference not available');
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(dockerValue);
+        }
+        dispatch(uiActions.notificationDataChanged({
+          status: 'success',
+          title: 'Docker Image Ready',
+          message: `Copied to clipboard: ${dockerValue}`,
+        }));
+        dispatch(uiActions.showNotification(true));
+      } catch (err) {
+        dispatch(uiActions.notificationDataChanged({
+          status: 'error',
+          title: 'Docker Image Failed',
+          message: err.response?.data?.message || err.message || 'Failed to load Docker image',
+        }));
+        dispatch(uiActions.showNotification(true));
+      }
+      return;
+    }
+
+    if (!asset.downloadUrl) return;
     const downloadPath = asset.downloadUrl.replace(/^\/api\//, '');
-    if (asset.type === 'API_ENDPOINT' || asset.assetType === 'API_ENDPOINT') {
+    if (
+      asset.type === 'API_ENDPOINT' ||
+      asset.assetType === 'API_ENDPOINT' ||
+      asset.type === 'DOWNLOAD_LINK' ||
+      asset.assetType === 'DOWNLOAD_LINK'
+    ) {
       const baseUrl = (API.defaults.baseURL || '').replace(/\/+$/, '');
       window.open(`${baseUrl}/${downloadPath}`, '_blank', 'noopener,noreferrer');
       return;
