@@ -20,6 +20,11 @@ jobs:
         run: |
           cp ~/modelink-frontend/.env ./.env
 
+      - name: Pre-deploy verification
+        run: |
+          npm ci --legacy-peer-deps
+          npx eslint src --max-warnings=0
+
       - name: Build and deploy containers
         run: |
           bash ./deploy.sh
