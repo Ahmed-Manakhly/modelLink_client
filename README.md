@@ -8,6 +8,23 @@
 
 ---
 
+## 🏗️ Architecture & Metrics
+
+```mermaid
+flowchart LR
+    Client["React 18 SPA"] --> HostNginx["Host Nginx (TLS)"]
+    HostNginx --> ContainerNginx["Container Nginx"]
+    ContainerNginx -->|"Static Assets"| SPA["React 18 + Redux Toolkit"]
+    ContainerNginx -->|"/api/* & /socket.io/*"| API["Express.js + Socket.io"]
+    API -->|"Prisma ORM"| DB[("PostgreSQL 17")]
+```
+
+- **Live Demo:** [https://www.modellink.manakhly.tech/](https://www.modellink.manakhly.tech/)
+- **Frontend Surface:** 38 React Router v6 Data API pages
+- **Backend Integration:** 120+ Postman-documented endpoints, 25 Prisma models, 117+ automated tests
+
+---
+
 ## 🚀 Quick Start & How to Use
 
 Looking to just run the app, seed the database, or run the tests?
