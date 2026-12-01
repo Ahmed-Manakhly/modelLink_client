@@ -85,7 +85,10 @@ export function SiteSEO({
         url: PROD_URL,
         logo: `${PROD_URL}/favicon.svg`,
         description,
-        sameAs: [],                             // add social links here later
+        sameAs: (process.env.REACT_APP_SOCIAL_SAME_AS || '')
+            .split(',')
+            .map((u) => u.trim())
+            .filter(Boolean),
         foundingDate: '2025',
         address: {
             '@type': 'PostalAddress',
