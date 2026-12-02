@@ -60,12 +60,19 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--primary);
+  background: rgba(148, 163, 184, 0.28);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--primary-glow, var(--primary));
+  background: rgba(148, 163, 184, 0.45);
+}
+
+@media (max-width: 991.98px) {
+  ::-webkit-scrollbar {
+    width: 3px;
+    height: 3px;
+  }
 }
 
 /*-----------------------------------*\
@@ -159,14 +166,20 @@ body::-webkit-scrollbar-track {
 }
 
 body::-webkit-scrollbar-thumb {
-  background: var(--primary);
+  background: rgba(148, 163, 184, 0.28);
   border: 3px solid var(--bg-main);
   -webkit-border-radius: 10px;
   border-radius: 10px;
 }
 
 body::-webkit-scrollbar-thumb:hover {
-  background: var(--primary-glow, var(--primary));
+  background: rgba(148, 163, 184, 0.45);
+}
+
+@media (max-width: 991.98px) {
+  body::-webkit-scrollbar {
+    width: 3px;
+  }
 }
 
 /*-----------------------------------*\
