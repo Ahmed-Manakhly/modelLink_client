@@ -75,3 +75,11 @@ The UI visual hierarchy uses vanilla CSS custom properties for uniform styling a
 
 - **Mobile / Desktop Layout Split**: 1024px standard breakpoint (`@media (max-width: 1024px)`).
 - **Navigation & Drawers**: On desktop (≥1024px), navigation renders as a full topbar header. On mobile (<1024px), navigation toggles a slide-out hamburger overlay.
+
+---
+
+## 4. Mobile Directional Scroll-Hiding & Compact Search
+
+- **Scroll Direction Hook**: [`src/hooks/useScrollDirection.js`](../src/hooks/useScrollDirection.js) tracks vertical scroll direction to drive responsive chrome visibility.
+- **Mobile Chrome Slide Animations (`< 992px`)**: On viewports narrower than `992px`, scrolling down smoothly slides the top header and bottom navigation bar out of view to maximize content area; scrolling up immediately reveals them.
+- **Compact Mobile Search Modal**: Mobile viewports use a compact trigger in the header that opens a dedicated search modal, keeping the top bar uncluttered.

@@ -79,3 +79,13 @@ sequenceDiagram
 ### Ref-Based Event Delegation Pattern
 
 In [`src/hooks/useSocket.js`](../src/hooks/useSocket.js), event handlers are stored in a `useRef` (`handlersRef.current = handlers`). Socket listeners call `handlersRef.current[eventName]()`, allowing dynamic React state updates without re-binding Socket.io event listeners on every render.
+
+---
+
+## 1.4 Unit Testing (`src/__tests__/`)
+
+The frontend includes a Jest unit test suite under [`src/__tests__/`](../src/__tests__/) covering core hooks, utilities, and state logic.
+
+```bash
+CI=true npm test -- --watchAll=false
+```
