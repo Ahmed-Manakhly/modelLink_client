@@ -72,6 +72,15 @@
     -webkit-box-shadow: var(--glass-shadow);
     box-shadow: var(--glass-shadow);
     z-index: 60002;
+    transition: transform 0.3s ease-in-out;
+}
+
+@media (max-width: 991px) {
+    .mobile-bottom-navigation.mobile-bottom-hidden {
+        -webkit-transform: translate(-50%, 100%);
+        -ms-transform: translate(-50%, 100%);
+        transform: translate(-50%, 100%);
+    }
 }
 
 .mobile-nav-inner {

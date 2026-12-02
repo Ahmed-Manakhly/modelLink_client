@@ -3,8 +3,10 @@ import GlobalWrapper from './GlobalWrapper';
 import { Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { selectUnreadChats, selectUnreadNotifications } from '../../store/realtimeSlice';
+import useScrollDirection from '../../hooks/useScrollDirection';
 
 function MobNav({ onClick, txt_3, txt_4 }) {
+  const { isVisible } = useScrollDirection();
   const userData = useSelector(state => state.auth.userData);
   const isLoggedIn = useSelector(state => state.auth.isLoggedIn);
   const quantity = useSelector(state => state.cart.quantity);
@@ -16,7 +18,7 @@ function MobNav({ onClick, txt_3, txt_4 }) {
     <Link to="./auth?mode=login" className={`btn-glass-primary`}>{txt_3}</Link>
   </div>
   return (
-    <div className={classes["mobile-bottom-navigation"]}>
+    <div className={`${classes["mobile-bottom-navigation"]} ${!isVisible ? classes["mobile-bottom-hidden"] : ""}`}>
       <GlobalWrapper className={classes["mobile-nav-inner"]}>
         <button className={classes["action-btn"]} onClick={onClick}>
           <ion-icon name="menu-outline"></ion-icon>

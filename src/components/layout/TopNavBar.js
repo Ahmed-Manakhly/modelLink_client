@@ -9,6 +9,7 @@ import { getTagsReq, getAllModelsReq, getCategoriesReq } from '../../lib/loaders
 import { uiActions } from '../../store/UI-slice';
 import { getRecentSearches, saveRecentSearch } from '../../utility/recentSearches';
 import GlobalWrapper from './GlobalWrapper';
+import useScrollDirection from '../../hooks/useScrollDirection';
 
 //------------------------------------
 function TopNavBar({ getSearch }) {
@@ -28,6 +29,8 @@ function TopNavBar({ getSearch }) {
   const [recentSearches, setRecentSearches] = useState([]);
   const [suggestions, setSuggestions] = useState([]);
   const [showDropdown, setShowDropdown] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const { isVisible } = useScrollDirection({ isLocked: mobileSearchOpen });
 
   useEffect(() => {
     getTagsReq('', 1000)
@@ -64,6 +67,7 @@ function TopNavBar({ getSearch }) {
     reset();
     setShowDropdown(false);
     setSuggestions([]);
+    setMobileSearchOpen(false);
   }, [getSearch, navigate, reset]);
 
   const handleClick = (e) => {
@@ -122,14 +126,37 @@ function TopNavBar({ getSearch }) {
   };
 
   return (
-    <div className={classes["header-main"]}>
+    <div className={`${classes["header-main"]} ${!isVisible ? classes["header-hidden"] : ""}`}>
       <GlobalWrapper>
         <div className={classes["topnavbar-flex"]}>
-          <Link to='/' className="brand-logo-text">
-            {/* <img src={logo} alt="ModelLink's logo" width='200'/> */}
-            Model<span>Link</span>
-          </Link>
-          <div className={classes["search_container"]} ref={searchWrapRef}>
+          <div className={classes["mobile-top-row"]}>
+            <Link to='/' className="brand-logo-text">
+              {/* <img src={logo} alt="ModelLink's logo" width='200'/> */}
+              Model<span>Link</span>
+            </Link>
+            <button
+              type="button"
+              className={classes["mobile-search-trigger"]}
+              onClick={() => setMobileSearchOpen(true)}
+              aria-label="Open search"
+            >
+              <ion-icon name="search-outline"></ion-icon>
+            </button>
+          </div>
+          <div className={`${classes["search_container"]} ${mobileSearchOpen ? classes["mobile-search-open"] : ""}`} ref={searchWrapRef}>
+            {mobileSearchOpen && (
+              <div className={classes["mobile-search-header"]}>
+                <span>Search</span>
+                <button
+                  type="button"
+                  className={classes["mobile-search-close"]}
+                  onClick={() => setMobileSearchOpen(false)}
+                  aria-label="Close search"
+                >
+                  <ion-icon name="close-outline"></ion-icon>
+                </button>
+              </div>
+            )}
 
             {/* ======================================================= */}
             {/* <p htmlFor="category" >Search By</p> */}
